@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>İçerik Yönetimi | Duman Kamp</title>
+    <link rel="stylesheet" href="assets/css/theme.min.css" />
+    <link rel="stylesheet" href="assets/css/duman.css" />
+  </head>
+  <body>
+    <div id="site-header"></div>
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow">ÖRNEK ADMİN EKRANI</p>
+          <h1>İçerik yönetimi</h1>
+          <p>
+            Duyuru metinlerini ve ürün fiyatlarını bu tarayıcıda düzenle.
+            Değişiklikler localStorage içinde kalır.
+          </p>
+        </div>
+      </section>
+      <section class="content container">
+        <div class="notice">
+          Bu ekran ders demosu içindir. Giriş/şifre, sunucu veya veri tabanı
+          bulunmaz. Değişiklikler yalnızca bu tarayıcıda görünür; başlangıç
+          değerlerine dönmek için tarayıcı site verilerini temizle.
+        </div>
+        <div class="admin-grid" style="margin-top: 25px">
+          <section class="info-card">
+            <p class="eyebrow">DUYURULAR</p>
+            <h2>İçerik düzenle</h2>
+            <p>
+              Duyuruyu alanlara yazıp listeye ekle; ardından kaydet. Değişiklikler
+              bu tarayıcıdaki ana sayfa ve duyurular listesinde görünür.
+            </p>
+            <form id="admin-notices">
+              <div class="admin-grid">
+                <label class="field">Tarih<input type="date" name="newDate"></label>
+                <label class="field">Başlık<input type="text" name="newTitle" maxlength="90"></label>
+                <label class="field" style="grid-column:1/-1">Duyuru metni<textarea name="newText"></textarea></label>
+              </div>
+              <button class="button button-outline" type="button" id="append-notice" style="color:var(--forest);border-color:var(--line);margin:10px 0 20px">Duyuruyu listeye ekle +</button>
+              <label class="field">Duyurular<textarea
+                  name="notices"
+                  style="min-height:300px;font-family:monospace;font-size:12px"
+                ></textarea></label>
+              <button class="button button-green" type="submit" style="margin-top:14px">
+                Duyuruları kaydet
+              </button>
+              <p class="form-message" aria-live="polite"></p>
+            </form>
+            <h3>Web sitesinde görünecekler</h3>
+            <div class="announcement-list" id="admin-notice-preview"></div>
+          </section>
+          <section class="info-card">
+            <p class="eyebrow">ÜRÜNLER</p>
+            <h2>Örnek fiyatları düzenle</h2>
+            <p>Üç ürünlük katalogda yalnızca fiyatı değiştirebilirsin.</p>
+            <div class="admin-grid" id="admin-products"></div>
+            <button
+              class="button button-green"
+              id="save-prices"
+              style="margin-top: 16px"
+            >
+              Fiyatları kaydet
+            </button>
+            <p class="form-message" id="price-message" aria-live="polite"></p>
+            <hr
+              style="
+                border: 0;
+                border-top: 1px solid var(--line);
+                margin: 25px 0;
+              "
+            />
+            <h3>Sayfa özeti</h3>
+            <p>
+              Ana sayfa · Hakkımızda · Ürünler · Duyurular · Birimler · İletişim
+              · İstatistik
+            </p>
+            <a class="text-link" href="istatistik.html">İstatistikleri aç ↗</a>
+          </section>
+        </div>
+      </section>
+    </main>
+    <div id="site-footer"></div>
+    <script src="assets/js/site.js"></script>
+  </body>
+</html>

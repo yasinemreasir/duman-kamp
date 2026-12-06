@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>İletişim | Duman Kamp</title>
+    <link rel="stylesheet" href="assets/css/theme.min.css" />
+    <link rel="stylesheet" href="assets/css/duman.css" />
+  </head>
+  <body>
+    <div id="site-header"></div>
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow">SÖZ SENDE</p>
+          <h1>İletişim</h1>
+          <p>
+            Soru, şikâyet ve önerilerini bizimle paylaş. Bu form eğitim
+            amaçlıdır.
+          </p>
+        </div>
+      </section>
+      <section class="content container two-col">
+        <div id="form">
+          <p class="eyebrow">ŞİKÂYET VE ÖNERİ FORMU</p>
+          <h2>Mesajını ilet</h2>
+          <form class="js-contact-form">
+            <div class="form-grid">
+              <label class="field"
+                >Ad soyad<input
+                  required
+                  name="name"
+                  autocomplete="name" /></label
+              ><label class="field"
+                >E-posta<input
+                  required
+                  type="email"
+                  name="email"
+                  autocomplete="email" /></label
+              ><label class="field full"
+                >Konu<select name="topic">
+                  <option>Ürün sorusu</option>
+                  <option>Şikâyet</option>
+                  <option>Öneri</option>
+                  <option>Diğer</option>
+                </select></label
+              ><label class="field full"
+                >Mesajın<textarea required name="message"></textarea>
+              </label>
+            </div>
+            <button
+              class="button button-green"
+              type="submit"
+              style="margin-top: 16px"
+            >
+              Gönder ↗
+            </button>
+            <p class="form-message" aria-live="polite"></p>
+          </form>
+        </div>
+        <div id="konum">
+          <p class="eyebrow">KONUMUMUZ</p>
+          <h2>İstanbul'dan doğaya</h2>
+          <p>
+            Örnek mağaza: Kadıköy, İstanbul. Ziyaret öncesi iletişim
+            kurabilirsin.
+          </p>
+          <iframe
+            class="map-frame"
+            title="Kadıköy, İstanbul haritası"
+            loading="lazy"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=29.00%2C40.97%2C29.08%2C41.01&amp;layer=mapnik&amp;marker=40.99%2C29.04"
+          ></iframe>
+          <p class="date">Kadıköy · İstanbul · Türkiye</p>
+        </div>
+      </section>
+    </main>
+    <div id="site-footer"></div>
+    <script src="assets/js/site.js"></script>
+  </body>
+</html>
