@@ -289,6 +289,34 @@ a {
   right: -26px;
   top: -48px;
 }
+.product-image {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 900ms ease, object-position 900ms ease;
+}
+.product-art[data-frame="1"] .product-image {
+  object-position: 65% center;
+  transform: scale(1.12);
+}
+.product-art[data-frame="2"] .product-image {
+  object-position: 35% center;
+  transform: scale(1.18);
+}
+.photo-credit {
+  position: absolute;
+  z-index: 2;
+  right: 8px;
+  bottom: 8px;
+  padding: 5px 7px;
+  color: #fff;
+  background: #102b25a8;
+  font-size: 9px;
+  border-radius: 2px;
+}
 .art-icon {
   position: relative;
   z-index: 1;
@@ -440,7 +468,7 @@ a {
 }
 .footer-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-columns: 1.6fr 1fr 1fr 0.8fr;
   gap: 40px;
 }
 .site-footer .brand {
@@ -462,6 +490,29 @@ a {
   display: grid;
   gap: 10px;
   font-size: 12px;
+}
+.social-icons {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.social-icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  color: #cad4cb;
+}
+.social-icon svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+.social-icon .social-fill {
+  fill: currentColor;
+  stroke: none;
 }
 .copyright {
   border-top: 1px solid #ffffff1f;
@@ -604,6 +655,13 @@ a {
 .modal-box h2 {
   color: var(--forest);
   font-size: 25px;
+}
+.product-modal-image {
+  display: block;
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  margin: 0 0 20px;
 }
 .modal-close {
   position: absolute;
@@ -856,9 +914,13 @@ a {
   display: none;
 }
 .nav-group summary:after {
-  content: "?";
-  padding-left: 5px;
+  content: "▾";
+  padding-left: 7px;
   color: #99a08f;
+  font-size: 11px;
+}
+.nav-group[open] summary:after {
+  content: "▴";
 }
 .submenu {
   position: absolute;

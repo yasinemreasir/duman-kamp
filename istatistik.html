@@ -12,51 +12,44 @@
     <main>
       <section class="page-hero">
         <div class="container">
-          <p class="eyebrow">ÖRNEK RAPOR</p>
-          <h1>İstatistikler</h1>
-          <p>
-            Proje sunumu için örnek ziyaret ve ürün ilgi grafiği. Gerçek
-            kullanıcı verisi içermez.
-          </p>
+          <p class="eyebrow">KATALOG ÖZETİ</p>
+          <h1>Katalog istatistikleri</h1>
+          <p>Kamp ekipmanlarını güncel katalog fiyatları ve kullanım alanlarıyla karşılaştırın.</p>
         </div>
       </section>
       <section class="content container">
         <div class="stats-grid">
           <div class="stat-box">
-            <span class="date">ÖRNEK AYLIK ZİYARET</span><strong>1.240</strong
-            ><span class="date">+12% · senaryo verisi</span>
-          </div>
-          <div class="stat-box">
             <span class="date">KATALOG ÜRÜNÜ</span><strong>3</strong
-            ><span class="date">Temel kamp ihtiyaçları</span>
+            ><span class="date">Barınma · uyku · aydınlatma</span>
           </div>
           <div class="stat-box">
-            <span class="date">DUYURU</span><strong>5</strong
-            ><span class="date">Örnek içerik</span>
+            <span class="date">UYKU TULUMU KONFORU</span><strong>5°C</strong
+            ><span class="date">Kuzey · üç mevsim</span>
+          </div>
+          <div class="stat-box">
+            <span class="date">KAMP LAMBASI</span><strong>300 lm</strong
+            ><span class="date">Kıvılcım · 3 ışık modu</span>
           </div>
         </div>
-        <h2>Ürün ilgi dağılımı</h2>
-        <p>Örnek ziyaretçi tıklama oranları (temsili).</p>
+        <h2>Katalog fiyatları</h2>
+        <p>Üç temel ekipmanın güncel satış fiyatlarını karşılaştırın.</p>
         <div
           class="chart"
           role="img"
-          aria-label="Çadır yüzde 78, uyku tulumu yüzde 61, kamp lambası yüzde 49 ilgi grafiği"
+          aria-label="Yelkovan çadır 4890 lira, Kuzey uyku tulumu 2190 lira, Kıvılcım kamp lambası 790 lira fiyat grafiği"
         >
           <div class="bar-group">
-            <div class="bar" style="height: 78%"></div>
-            <span>Çadır · 78%</span>
+            <div class="bar" data-price-bar="cadir" style="height: 92%"></div>
+            <span data-price-label="cadir">Yelkovan · 4.890 ₺</span>
           </div>
           <div class="bar-group">
-            <div class="bar" style="height: 61%"></div>
-            <span>Uyku tulumu · 61%</span>
+            <div class="bar" data-price-bar="tulum" style="height: 48%"></div>
+            <span data-price-label="tulum">Kuzey · 2.190 ₺</span>
           </div>
           <div class="bar-group">
-            <div class="bar" style="height: 49%"></div>
-            <span>Kamp lambası · 49%</span>
-          </div>
-          <div class="bar-group">
-            <div class="bar" style="height: 33%"></div>
-            <span>Duyurular · 33%</span>
+            <div class="bar" data-price-bar="lamba" style="height: 18%"></div>
+            <span data-price-label="lamba">Kıvılcım · 790 ₺</span>
           </div>
         </div>
       </section>

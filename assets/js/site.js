@@ -1,39 +1,45 @@
 const products = [
   {
     id: "cadir",
-    icon: "⛺",
-    frames: ["⛺", "🏕️", "🌲"],
+    images: [
+      { src: "https://images.unsplash.com/photo-1465695954255-a262b0f57b40?auto=format&fit=crop&w=1200&q=82", credit: "Andrew Scofield" },
+      { src: "https://images.unsplash.com/photo-1631740694409-580a251e4ab8?auto=format&fit=crop&w=1200&q=82", credit: "Elijah Austin" },
+      { src: "https://images.unsplash.com/photo-1658738753199-3a5296b74333?auto=format&fit=crop&w=1200&q=82", credit: "Aleksandr Buynitskiy" },
+    ],
     category: "BARINMA",
     name: "Yelkovan 2 Kişilik Çadır",
     price: 4890,
     description:
       "Hafif, çift katmanlı ve yağmura hazır. Hafta sonu rotaları için ideal.",
     detail: "2 kişilik · 3000 mm su geçirmezlik · 2,4 kg · Kurulum: 7 dk",
-    tones: ["#d2a77e", "#b7c69b", "#c88f68"],
   },
   {
     id: "tulum",
-    icon: "🛌",
-    frames: ["🛌", "🌙", "🏔️"],
+    images: [
+      { src: "https://images.unsplash.com/photo-1793284722673-1d384c271d99?auto=format&fit=crop&w=1200&q=82", credit: "Simon N." },
+      { src: "https://images.unsplash.com/photo-1698731048404-1c12d7189e48?auto=format&fit=crop&w=1200&q=82", credit: "Chaewool Kim" },
+      { src: "https://images.unsplash.com/photo-1698521633875-662175c1654b?auto=format&fit=crop&w=1200&q=82", credit: "Chaewool Kim" },
+    ],
     category: "UYKU",
     name: "Kuzey 3 Mevsim Uyku Tulumu",
     price: 2190,
     description:
       "Serin gecelerde sıcak tutan, kolay taşınır sentetik dolgulu tulum.",
     detail: "Konfor: 5°C · 1,25 kg · Sentetik dolgu · Sıkıştırma torbası dahil",
-    tones: ["#849c8b", "#c0a57f", "#718392"],
   },
   {
     id: "lamba",
-    icon: "🏮",
-    frames: ["🏮", "💡", "🔥"],
+    images: [
+      { src: "https://images.unsplash.com/photo-1774886302070-0553eb9b4215?auto=format&fit=crop&w=1200&q=82", credit: "Zyanya BMO" },
+      { src: "https://images.unsplash.com/photo-1766773725488-1a56bb11f4b1?auto=format&fit=crop&w=1200&q=82", credit: "Rahel Arlitt" },
+      { src: "https://images.unsplash.com/photo-1725007219008-9223be69a98a?auto=format&fit=crop&w=1200&q=82", credit: "Fouad" },
+    ],
     category: "AYDINLATMA",
     name: "Kıvılcım Şarjlı Kamp Lambası",
     price: 790,
     description:
       "Sıcak ışığı ve uzun pil ömrüyle kamp akşamlarının küçük yardımcısı.",
     detail: "300 lümen · 3 ışık modu · USB-C · 8 saate kadar kullanım",
-    tones: ["#d69b51", "#8c9f7d", "#cf754d"],
   },
 ];
 const savedPrices = JSON.parse(localStorage.getItem("dumanPrices") || "{}");
@@ -42,29 +48,29 @@ products.forEach((p) => {
 });
 const seedNotices = [
   {
-    date: "18.10.2025",
-    title: "Sonbahar rotaları başladı",
-    text: "Kazdağları ve Yedigöller için hazırladığımız kısa kamp kontrol listesi yayında. Yola çıkmadan önce hava durumunu kontrol etmeyi unutma.",
+    date: "06.12.2026",
+    title: "Kış kampı hazırlık rehberi",
+    text: "Soğuk havada konforlu bir kamp için katmanlı giyin, uyku ekipmanını hava koşullarına göre seç ve yola çıkmadan önce güncel hava durumunu kontrol et.",
   },
   {
-    date: "02.10.2025",
-    title: "Kamp ekipmanlarına bakım günü",
-    text: "Çadırını kuru ve temiz sakla; fermuarları yumuşak bir fırçayla temizle. Küçük bakım, ekipman ömrünü uzatır.",
+    date: "28.11.2026",
+    title: "Ekipman bakımında küçük adımlar",
+    text: "Kamp dönüşünde çadırını tamamen kurutarak kaldır, fermuarları tozdan arındır ve pil ile şarjlı ürünleri serin, kuru bir yerde sakla.",
   },
   {
-    date: "15.09.2025",
-    title: "Yeni başlayanlara ücretsiz rehber",
-    text: "İlk kampını planlayanlar için temel ekipman ve güvenli kamp alanı seçimi rehberimizi hazırladık.",
+    date: "12.11.2026",
+    title: "İlk kamp için ekipman listesi",
+    text: "İlk rotanda barınma, uyku ve aydınlatma ihtiyaçlarını önceden planla. Kamp alanının kurallarını öğren ve gereksiz yük taşımamaya çalış.",
   },
   {
-    date: "28.08.2025",
-    title: "Doğada iz bırakma çağrısı",
-    text: "Kamp alanından ayrılırken çöplerini yanında götür, ateşi tamamen söndür ve bitkilere zarar verme.",
+    date: "26.10.2026",
+    title: "Doğada izini hafiflet",
+    text: "Atıklarını yanında taşı, yalnızca izin verilen alanlarda ateş yak ve kamp alanından ayrılırken çevreyi geldiğinden temiz bırak.",
   },
   {
-    date: "12.08.2025",
-    title: "Duman Kamp artık burada",
-    text: "Üç temel kamp ürünü ve doğada daha çok vakit geçirmek isteyenler için sade önerilerle yayındayız.",
+    date: "05.10.2026",
+    title: "Duman Kamp'tan sonbahar rotaları",
+    text: "Sonbahar kampında gündüz ve gece sıcaklık farkına hazırlıklı ol. Rotanı paylaş, konaklama kurallarını kontrol et ve ekipmanını yol öncesinde gözden geçir.",
   },
 ];
 const notices = () => {
@@ -81,15 +87,23 @@ const header = document.getElementById("site-header"),
   footer = document.getElementById("site-footer");
 const current = location.pathname.split("/").pop() || "index.html";
 if (header)
-  header.innerHTML = `<header class="topbar"><div class="container nav-inner"><a class="brand" href="index.html"><span class="brand-mark">⌁</span><span>DUMAN KAMP<small>DOĞADA İYİ HİSSET</small></span></a><button class="menu-toggle" aria-label="Menüyü aç" aria-expanded="false">☰</button><nav class="nav-links"><a class="${current === "index.html" ? "active" : ""}" href="index.html">Ana Sayfa</a><details class="nav-group" ${["hakkimizda.html", "birimler.html"].includes(current) ? "open" : ""}><summary>Kurumsal</summary><div class="submenu"><a href="hakkimizda.html">Hakkımızda</a><a href="hakkimizda.html#misyon">Misyon</a><a href="hakkimizda.html#vizyon">Vizyon</a><a href="birimler.html">Birimler</a></div></details><details class="nav-group" ${["urunler.html", "duyurular.html"].includes(current) ? "open" : ""}><summary>Keşfet</summary><div class="submenu"><a href="urunler.html">Ürünler</a><a href="duyurular.html">Duyurular</a></div></details><a class="${current === "iletisim.html" ? "active" : ""}" href="iletisim.html">İletişim</a><a class="${current === "istatistik.html" ? "active" : ""}" href="istatistik.html">İstatistik</a><a class="${current === "yonetim.html" ? "active" : ""}" href="yonetim.html">Yönetim</a><a class="nav-cta" href="iletisim.html">Bize yaz ↗</a></nav></div></header>`;
+  header.innerHTML = `<header class="topbar"><div class="container nav-inner"><a class="brand" href="index.html"><span class="brand-mark">⌁</span><span>DUMAN KAMP<small>DOĞADA İYİ HİSSET</small></span></a><button class="menu-toggle" aria-label="Menüyü aç" aria-expanded="false">☰</button><nav class="nav-links"><a class="${current === "index.html" ? "active" : ""}" href="index.html">Anasayfa</a><a class="${current === "urunler.html" ? "active" : ""}" href="urunler.html">Ürünler</a><a class="${current === "duyurular.html" ? "active" : ""}" href="duyurular.html">Duyurular</a><a class="${current === "iletisim.html" ? "active" : ""}" href="iletisim.html">İletişim</a><a class="${current === "istatistik.html" ? "active" : ""}" href="istatistik.html">İstatistik</a><details class="nav-group" ${["hakkimizda.html", "birimler.html"].includes(current) ? "open" : ""}><summary>Kurumsal</summary><div class="submenu"><a href="hakkimizda.html">Hakkımızda</a><a href="hakkimizda.html#misyon">Misyon</a><a href="hakkimizda.html#vizyon">Vizyon</a><a href="birimler.html">Birimler</a></div></details></nav></div></header>`;
 if (footer)
-  footer.innerHTML = `<footer class="site-footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="index.html"><span class="brand-mark">⌁</span><span>DUMAN KAMP<small>DOĞADA İYİ HİSSET</small></span></a><p>Az eşya, iyi hazırlık ve doğaya saygıyla daha güzel kamp günleri.</p></div><div><div class="footer-title">KEŞFET</div><div class="footer-links"><a href="hakkimizda.html">Hakkımızda</a><a href="urunler.html">Ürünler</a><a href="duyurular.html">Duyurular</a></div></div><div><div class="footer-title">BİZE ULAŞ</div><div class="footer-links"><a href="mailto:merhaba@dumankamp.example">merhaba@dumankamp.example</a><a href="iletisim.html#konum">İstanbul, Türkiye</a><a href="iletisim.html#form">Şikâyet ve öneri</a></div></div></div><div class="copyright">© 2025 Duman Kamp · Bu çalışma eğitim amaçlı hayali mağaza projesidir.</div></div></footer>`;
+  footer.innerHTML = `<footer class="site-footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="index.html"><span class="brand-mark">⌁</span><span>DUMAN KAMP<small>DOĞADA İYİ HİSSET</small></span></a><p>İyi seçilmiş ekipmanlar, açık ürün bilgileri ve doğaya saygılı kamp önerileri.</p></div><div><div class="footer-title">KEŞFET</div><div class="footer-links"><a href="hakkimizda.html">Hakkımızda</a><a href="urunler.html">Ürünler</a><a href="duyurular.html">Duyurular</a><a href="istatistik.html">İstatistik</a><a href="yonetim.html">İçerik yönetimi</a></div></div><div><div class="footer-title">İLETİŞİM</div><div class="footer-links"><a href="iletisim.html#konum">Kadıköy · İstanbul</a><a href="iletisim.html#form">Şikâyet ve öneri formu</a></div></div><div><div class="footer-title">BİZİ TAKİP EDİN</div><div class="social-icons" aria-label="Sosyal medya"><span class="social-icon" role="img" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1" class="social-fill"/></svg></span><span class="social-icon" role="img" aria-label="Twitter"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="social-fill" d="M23.953 4.57a10 10 0 0 1-2.825.775 4.958 4.958 0 0 0 2.163-2.723 10.016 10.016 0 0 1-3.127 1.195 4.92 4.92 0 0 0-8.384 4.482A13.98 13.98 0 0 1 1.64 3.162a4.822 4.822 0 0 0-.666 2.475 4.92 4.92 0 0 0 2.188 4.096 4.903 4.903 0 0 1-2.23-.616v.06a4.926 4.926 0 0 0 3.946 4.827 4.936 4.936 0 0 1-2.224.084 4.93 4.93 0 0 0 4.6 3.42A9.87 9.87 0 0 1 0 19.54a13.93 13.93 0 0 0 7.548 2.213c9.057 0 14.01-7.504 14.01-14.01l-.016-.637a10.01 10.01 0 0 0 2.46-2.548z"/></svg></span><span class="social-icon" role="img" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path class="social-fill" d="m10 9 5.5 3-5.5 3z"/></svg></span><span class="social-icon" role="img" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="social-fill" d="M13.5 22v-8h2.8l.4-3.1h-3.2v-2c0-.9.3-1.5 1.6-1.5h1.7V4.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V14h2.8v8z"/></svg></span></div></div></div><div class="copyright">© ${new Date().getFullYear()} Duman Kamp · Doğada iyi hisset.</div></div></footer>`;
 document.querySelector(".menu-toggle")?.addEventListener("click", (e) => {
   const n = document.querySelector(".nav-links");
   n.classList.toggle("open");
   e.currentTarget.setAttribute("aria-expanded", n.classList.contains("open"));
 });
 const money = (n) => new Intl.NumberFormat("tr-TR").format(n) + " ₺";
+document.querySelectorAll("[data-price-bar]").forEach((bar) => {
+  const product = products.find((item) => item.id === bar.dataset.priceBar);
+  if (!product) return;
+  const highestPrice = Math.max(...products.map((item) => item.price));
+  bar.style.height = `${Math.max(12, Math.round((product.price / highestPrice) * 100))}%`;
+  const label = document.querySelector(`[data-price-label="${product.id}"]`);
+  if (label) label.textContent = `${product.name.split(" ")[0]} · ${money(product.price)}`;
+});
 function showModal(title, body) {
   let root = document.getElementById("modal-root");
   root.innerHTML = `<div class="modal-backdrop" role="presentation"><section class="modal-box" role="dialog" aria-modal="true" aria-label="${title}"><button class="modal-close" aria-label="Kapat">×</button>${body}</section></div>`;
@@ -105,7 +119,7 @@ function showModal(title, body) {
   });
 }
 function productCard(p, idx) {
-  return `<article class="product-card"><div class="product-art" data-slider="${idx}" aria-label="${p.name} görsel slaytları"><span class="art-icon">${p.icon}</span></div><div class="product-info"><div class="product-meta"><span>${p.category}</span><span class="slider-dots" data-dots="${idx}"></span></div><h3>${p.name}</h3><p>${p.description}</p><div class="product-bottom"><span class="price">${money(p.price)}</span><div class="slider-controls"><button class="slide-control" data-prev="${idx}" aria-label="Önceki görsel">←</button><button class="details-btn" data-detail="${p.id}">Detaylar</button><button class="slide-control" data-next="${idx}" aria-label="Sonraki görsel">→</button></div></div></div></article>`;
+  return `<article class="product-card"><div class="product-art" data-slider="${idx}" aria-label="${p.name} ürün görsel slaytı"><img class="product-image" src="${p.images[0].src}" alt="${p.name}" loading="lazy"><span class="photo-credit">Fotoğraf: ${p.images[0].credit} / Unsplash</span></div><div class="product-info"><div class="product-meta"><span>${p.category}</span><span class="slider-dots" data-dots="${idx}" aria-hidden="true"></span></div><h3>${p.name}</h3><p>${p.description}</p><div class="product-bottom"><span class="price">${money(p.price)}</span><div class="slider-controls"><button class="slide-control" data-prev="${idx}" aria-label="Önceki ürün fotoğrafı">←</button><button class="details-btn" data-detail="${p.id}">Detaylar</button><button class="slide-control" data-next="${idx}" aria-label="Sonraki ürün fotoğrafı">→</button></div></div></div></article>`;
 }
 const productRoot = document.getElementById("product-sliders");
 if (productRoot) {
@@ -114,9 +128,12 @@ if (productRoot) {
   function paint(i) {
     const art = document.querySelector(`[data-slider="${i}"]`),
       dots = document.querySelector(`[data-dots="${i}"]`);
-    art.style.background = `linear-gradient(135deg, ${products[i].tones[states[i]]}33, #f0f0e8)`;
-    art.querySelector(".art-icon").textContent = products[i].frames[states[i]];
-    dots.innerHTML = products[i].tones
+    const photo = products[i].images[states[i]];
+    art.querySelector(".product-image").src = photo.src;
+    art.querySelector(".product-image").alt = `${products[i].name} — ürün fotoğrafı ${states[i] + 1}`;
+    art.querySelector(".photo-credit").textContent = `Fotoğraf: ${photo.credit} / Unsplash`;
+    art.dataset.frame = states[i];
+    dots.innerHTML = [0, 1, 2]
       .map((_, d) => `<span class="${states[i] === d ? "on" : ""}"></span>`)
       .join("");
   }
@@ -151,7 +168,7 @@ function productModal(id) {
   let p = products.find((x) => x.id === id);
   showModal(
     p.name,
-    `<p class="eyebrow">${p.category}</p><h2>${p.name}</h2><p>${p.description}</p><div class="notice">${p.detail}</div><h3>${money(p.price)}</h3><p>Stokta · Sipariş bilgisi için mağazayla iletişime geçebilirsin.</p><a class="button button-green" href="iletisim.html">Ürün hakkında sor ↗</a>`,
+    `<img class="product-modal-image" src="${p.images[0].src}" alt="${p.name}" loading="lazy"><p class="eyebrow">${p.category}</p><h2>${p.name}</h2><p>${p.description}</p><div class="notice">${p.detail}</div><h3>${money(p.price)}</h3><p>Stok ve sipariş bilgisi için mağaza ekibimizle iletişime geçin.</p><a class="button button-green" href="iletisim.html">Ürün hakkında bilgi alın ↗</a>`,
   );
 }
 document
@@ -201,7 +218,7 @@ document.querySelectorAll(".js-contact-form").forEach((form) =>
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     form.querySelector(".form-message").textContent =
-      "Teşekkürler! Mesajın bu örnek projede yalnızca ekranda onaylandı; sunucuya gönderilmedi.";
+      "Teşekkürler. Bu sayfadaki form mesajı iletmedi; iletişim için lütfen mağaza ekibine e-posta gönderin.";
     form.reset();
   }),
 );
@@ -270,6 +287,6 @@ if (adminProducts) {
       .forEach((i) => (saved[i.dataset.price] = +i.value));
     localStorage.setItem("dumanPrices", JSON.stringify(saved));
     document.getElementById("price-message").textContent =
-      "Örnek fiyatlar bu tarayıcıda kaydedildi.";
+      "Fiyat değişiklikleri bu tarayıcıda kaydedildi.";
   };
 }
