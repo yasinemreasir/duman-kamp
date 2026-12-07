@@ -46,6 +46,16 @@ const savedPrices = JSON.parse(localStorage.getItem("dumanPrices") || "{}");
 products.forEach((p) => {
   if (savedPrices[p.id]) p.price = savedPrices[p.id];
 });
+const defaultStocks = { cadir: 8, tulum: 12, lamba: 20 };
+let savedStocks = {};
+try {
+  savedStocks = JSON.parse(localStorage.getItem("dumanStocks") || "{}");
+} catch {
+  savedStocks = {};
+}
+products.forEach((p) => {
+  p.stock = Number.isFinite(+savedStocks[p.id]) ? Math.max(0, +savedStocks[p.id]) : defaultStocks[p.id];
+});
 const seedNotices = [
   {
     date: "06.12.2026",
@@ -86,6 +96,12 @@ const notices = () => {
 const header = document.getElementById("site-header"),
   footer = document.getElementById("site-footer");
 const current = location.pathname.split("/").pop() || "index.html";
+const visitKey = `dumanVisit-${new Date().toISOString().slice(0, 10)}`;
+if (!localStorage.getItem(visitKey)) {
+  localStorage.setItem(visitKey, "1");
+  const visits = Number(localStorage.getItem("dumanVisits") || 0) + 1;
+  localStorage.setItem("dumanVisits", String(visits));
+}
 if (header)
   header.innerHTML = `<header class="topbar"><div class="container nav-inner"><a class="brand" href="index.html"><span class="brand-mark">⌁</span><span>DUMAN KAMP<small>DOĞADA İYİ HİSSET</small></span></a><button class="menu-toggle" aria-label="Menüyü aç" aria-expanded="false">☰</button><nav class="nav-links"><a class="${current === "index.html" ? "active" : ""}" href="index.html">Anasayfa</a><a class="${current === "urunler.html" ? "active" : ""}" href="urunler.html">Ürünler</a><a class="${current === "duyurular.html" ? "active" : ""}" href="duyurular.html">Duyurular</a><a class="${current === "iletisim.html" ? "active" : ""}" href="iletisim.html">İletişim</a><a class="${current === "istatistik.html" ? "active" : ""}" href="istatistik.html">İstatistik</a><details class="nav-group" ${["hakkimizda.html", "birimler.html"].includes(current) ? "open" : ""}><summary>Kurumsal</summary><div class="submenu"><a href="hakkimizda.html">Hakkımızda</a><a href="hakkimizda.html#misyon">Misyon</a><a href="hakkimizda.html#vizyon">Vizyon</a><a href="birimler.html">Birimler</a></div></details></nav></div></header>`;
 if (footer)
@@ -96,14 +112,35 @@ document.querySelector(".menu-toggle")?.addEventListener("click", (e) => {
   e.currentTarget.setAttribute("aria-expanded", n.classList.contains("open"));
 });
 const money = (n) => new Intl.NumberFormat("tr-TR").format(n) + " ₺";
-document.querySelectorAll("[data-price-bar]").forEach((bar) => {
-  const product = products.find((item) => item.id === bar.dataset.priceBar);
-  if (!product) return;
-  const highestPrice = Math.max(...products.map((item) => item.price));
-  bar.style.height = `${Math.max(12, Math.round((product.price / highestPrice) * 100))}%`;
-  const label = document.querySelector(`[data-price-label="${product.id}"]`);
-  if (label) label.textContent = `${product.name.split(" ")[0]} · ${money(product.price)}`;
-});
+const statsPage = document.getElementById("stock-status-chart");
+if (statsPage) {
+  const totalStock = products.reduce((sum, p) => sum + p.stock, 0);
+  const available = products.filter((p) => p.stock > 0).length;
+  document.getElementById("visitor-count").textContent = Number(localStorage.getItem("dumanVisits") || 0).toLocaleString("tr-TR");
+  document.getElementById("total-stock").textContent = totalStock.toLocaleString("tr-TR");
+  document.getElementById("available-products").textContent = `${available} / ${products.length}`;
+  function paintDonut(chart, legend, values, colors, centerLabel, centerValue) {
+    const sum = values.reduce((a, b) => a + b, 0);
+    let stop = 0;
+    const segments = values.map((value, i) => {
+      const start = stop;
+      stop += sum ? (value / sum) * 100 : 100 / values.length;
+      return `${colors[i]} ${start}% ${stop}%`;
+    });
+    chart.style.background = `conic-gradient(${segments.join(",")})`;
+    chart.innerHTML = `<div class="donut-hole"><span>${centerLabel}</span><strong>${centerValue}</strong></div>`;
+    legend.innerHTML = values.map((value, i) => `<div class="donut-legend-row"><i style="--legend-color:${colors[i]}"></i><span>${legend.labels[i]}</span><strong>${value.toLocaleString("tr-TR")}</strong></div>`).join("");
+  }
+  const statusValues = [available, products.length - available];
+  const statusLegend = document.getElementById("stock-status-legend");
+  statusLegend.labels = ["Stokta bulunan ürün çeşidi", "Stokta olmayan ürün çeşidi"];
+  paintDonut(statsPage, statusLegend, statusValues, ["#71895f", "#e6e9e0"], "ÜRÜN", `${available}/${products.length}`);
+  const productChart = document.getElementById("product-stock-chart");
+  const productLegend = document.getElementById("product-stock-legend");
+  productLegend.labels = products.map((p) => p.name.split(" ").slice(0, 2).join(" "));
+  paintDonut(productChart, productLegend, products.map((p) => p.stock), ["#294e40", "#9ab081", "#d4a675"], "ÜRÜN", products.length.toString());
+  document.getElementById("stats-updated").textContent = `Stok özeti · ${new Date().toLocaleDateString("tr-TR")}`;
+}
 function showModal(title, body) {
   let root = document.getElementById("modal-root");
   root.innerHTML = `<div class="modal-backdrop" role="presentation"><section class="modal-box" role="dialog" aria-modal="true" aria-label="${title}"><button class="modal-close" aria-label="Kapat">×</button>${body}</section></div>`;
@@ -277,7 +314,7 @@ if (adminProducts) {
   adminProducts.innerHTML = products
     .map(
       (p) =>
-        `<label class="field">${p.name} · fiyat (₺)<input type="number" min="1" value="${p.price}" data-price="${p.id}"></label>`,
+        `<label class="field">${p.name} · fiyat (₺)<input type="number" min="1" value="${p.price}" data-price="${p.id}"></label><label class="field">${p.name} · stok adedi<input type="number" min="0" step="1" value="${p.stock}" data-stock="${p.id}"></label>`,
     )
     .join("");
   document.getElementById("save-prices").onclick = () => {
@@ -286,7 +323,10 @@ if (adminProducts) {
       .querySelectorAll("[data-price]")
       .forEach((i) => (saved[i.dataset.price] = +i.value));
     localStorage.setItem("dumanPrices", JSON.stringify(saved));
+    const stocks = {};
+    adminProducts.querySelectorAll("[data-stock]").forEach((i) => (stocks[i.dataset.stock] = Math.max(0, Math.floor(+i.value || 0))));
+    localStorage.setItem("dumanStocks", JSON.stringify(stocks));
     document.getElementById("price-message").textContent =
-      "Fiyat değişiklikleri bu tarayıcıda kaydedildi.";
+      "Fiyat ve stok değişiklikleri bu tarayıcıda kaydedildi. İstatistikleri yenileyerek görebilirsin.";
   };
 }

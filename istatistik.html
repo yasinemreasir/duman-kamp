@@ -12,46 +12,32 @@
     <main>
       <section class="page-hero">
         <div class="container">
-          <p class="eyebrow">KATALOG ÖZETİ</p>
-          <h1>Katalog istatistikleri</h1>
-          <p>Kamp ekipmanlarını güncel katalog fiyatları ve kullanım alanlarıyla karşılaştırın.</p>
+          <p class="eyebrow">MAĞAZA ÖZETİ</p>
+          <h1>Site istatistikleri</h1>
+          <p>Ziyaret ve ürün stok durumunu tek ekranda takip edin.</p>
         </div>
       </section>
       <section class="content container">
-        <div class="stats-grid">
-          <div class="stat-box">
-            <span class="date">KATALOG ÜRÜNÜ</span><strong>3</strong
-            ><span class="date">Barınma · uyku · aydınlatma</span>
-          </div>
-          <div class="stat-box">
-            <span class="date">UYKU TULUMU KONFORU</span><strong>5°C</strong
-            ><span class="date">Kuzey · üç mevsim</span>
-          </div>
-          <div class="stat-box">
-            <span class="date">KAMP LAMBASI</span><strong>300 lm</strong
-            ><span class="date">Kıvılcım · 3 ışık modu</span>
-          </div>
+        <div class="notice stats-note">
+          Ziyaret sayısı bu cihazın tarayıcısında günlük olarak tutulur; tüm ziyaretçileri göstermez. Site genelinde gerçek ziyaretçi sayımı için bir analiz hizmeti gerekir. Stok değerleri de bu tarayıcıdaki içerik yönetiminden düzenlenir.
         </div>
-        <h2>Katalog fiyatları</h2>
-        <p>Üç temel ekipmanın güncel satış fiyatlarını karşılaştırın.</p>
-        <div
-          class="chart"
-          role="img"
-          aria-label="Yelkovan çadır 4890 lira, Kuzey uyku tulumu 2190 lira, Kıvılcım kamp lambası 790 lira fiyat grafiği"
-        >
-          <div class="bar-group">
-            <div class="bar" data-price-bar="cadir" style="height: 92%"></div>
-            <span data-price-label="cadir">Yelkovan · 4.890 ₺</span>
-          </div>
-          <div class="bar-group">
-            <div class="bar" data-price-bar="tulum" style="height: 48%"></div>
-            <span data-price-label="tulum">Kuzey · 2.190 ₺</span>
-          </div>
-          <div class="bar-group">
-            <div class="bar" data-price-bar="lamba" style="height: 18%"></div>
-            <span data-price-label="lamba">Kıvılcım · 790 ₺</span>
-          </div>
+        <div class="stats-grid stats-overview" aria-live="polite">
+          <div class="stat-box"><span class="date">BUGÜNE KADAR ZİYARET</span><strong id="visitor-count">0</strong><span class="date">Bu cihazdaki günlük ziyaretler</span></div>
+          <div class="stat-box"><span class="date">TOPLAM STOK</span><strong id="total-stock">0</strong><span class="date">Üç ürünün toplam adedi</span></div>
+          <div class="stat-box"><span class="date">STOKTA OLAN ÜRÜN</span><strong id="available-products">0 / 3</strong><span class="date">Ürün çeşidi</span></div>
         </div>
+        <div class="stats-charts">
+          <section class="info-card stats-chart-card">
+            <p class="eyebrow">STOK DURUMU</p><h2>Toplam stok dağılımı</h2>
+            <div class="donut-layout"><div class="donut" id="stock-status-chart" role="img" aria-label="Stokta olan ve tükenen ürün adetleri"></div><div class="donut-legend" id="stock-status-legend"></div></div>
+          </section>
+          <section class="info-card stats-chart-card">
+            <p class="eyebrow">ÜRÜN DAĞILIMI</p><h2>Ürünlere göre stok</h2>
+            <div class="donut-layout"><div class="donut" id="product-stock-chart" role="img" aria-label="Ürün çeşitlerine göre stok adedi"></div><div class="donut-legend" id="product-stock-legend"></div></div>
+          </section>
+        </div>
+        <p class="stats-updated" id="stats-updated"></p>
+        <a class="button button-green" href="yonetim.html">Stok miktarlarını düzenle ↗</a>
       </section>
     </main>
     <div id="site-footer"></div>
