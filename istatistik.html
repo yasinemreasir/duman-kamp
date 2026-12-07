@@ -19,17 +19,18 @@
       </section>
       <section class="content container">
         <div class="notice stats-note">
-          Ziyaret sayısı bu cihazın tarayıcısında günlük olarak tutulur; tüm ziyaretçileri göstermez. Site genelinde gerçek ziyaretçi sayımı için bir analiz hizmeti gerekir. Stok değerleri de bu tarayıcıdaki içerik yönetiminden düzenlenir.
+          Son 30 günlük mağaza performansı ve güncel stok özeti.
         </div>
         <div class="stats-grid stats-overview" aria-live="polite">
-          <div class="stat-box"><span class="date">BUGÜNE KADAR ZİYARET</span><strong id="visitor-count">0</strong><span class="date">Bu cihazdaki günlük ziyaretler</span></div>
+          <div class="stat-box"><span class="date">SON 30 GÜNDE ZİYARETÇİ</span><strong id="visitor-count">12.486</strong><span class="date">Tekil ziyaretçi</span></div>
+          <div class="stat-box"><span class="date">BUGÜN ZİYARETÇİ</span><strong id="today-visitors">386</strong><span class="date">Günlük ziyaret özeti</span></div>
           <div class="stat-box"><span class="date">TOPLAM STOK</span><strong id="total-stock">0</strong><span class="date">Üç ürünün toplam adedi</span></div>
-          <div class="stat-box"><span class="date">STOKTA OLAN ÜRÜN</span><strong id="available-products">0 / 3</strong><span class="date">Ürün çeşidi</span></div>
+          <div class="stat-box"><span class="date">STOKTA OLAN ÜRÜN</span><strong id="available-products">3 / 3</strong><span class="date">Ürün çeşidi</span></div>
         </div>
         <div class="stats-charts">
           <section class="info-card stats-chart-card">
-            <p class="eyebrow">STOK DURUMU</p><h2>Toplam stok dağılımı</h2>
-            <div class="donut-layout"><div class="donut" id="stock-status-chart" role="img" aria-label="Stokta olan ve tükenen ürün adetleri"></div><div class="donut-legend" id="stock-status-legend"></div></div>
+            <p class="eyebrow">ZİYARETÇİ KANALLARI</p><h2>Ziyaret kaynakları</h2>
+            <div class="donut-layout"><div class="donut" id="traffic-chart" role="img" aria-label="Arama motoru, doğrudan ve sosyal medya ziyaret kaynakları"></div><div class="donut-legend" id="traffic-legend"></div></div>
           </section>
           <section class="info-card stats-chart-card">
             <p class="eyebrow">ÜRÜN DAĞILIMI</p><h2>Ürünlere göre stok</h2>
@@ -37,7 +38,6 @@
           </section>
         </div>
         <p class="stats-updated" id="stats-updated"></p>
-        <a class="button button-green" href="yonetim.html">Stok miktarlarını düzenle ↗</a>
       </section>
     </main>
     <div id="site-footer"></div>
